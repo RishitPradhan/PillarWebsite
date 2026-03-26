@@ -16,18 +16,6 @@ export default function HowItWorks() {
         />
       </div>
 
-      {/* Top fade */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '250px', background: 'linear-gradient(to bottom, black, transparent)', zIndex: 2 }} />
-
-      {/* Bottom fade */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '250px', background: 'linear-gradient(to top, black, transparent)', zIndex: 2 }} />
-
-      {/* Left edge fade */}
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '120px', background: 'linear-gradient(to right, black, transparent)', zIndex: 2 }} />
-
-      {/* Right edge fade */}
-      <div style={{ position: 'absolute', top: 0, bottom: 0, right: 0, width: '120px', background: 'linear-gradient(to left, black, transparent)', zIndex: 2 }} />
-
       {/* Content */}
       <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '120px 32px', minHeight: '600px' }}>
         <div className="liquid-glass" style={{ borderRadius: '9999px', padding: '6px 16px', fontSize: '12px', fontWeight: 500, color: '#fff', fontFamily: 'var(--font-body)', marginBottom: '32px' }}>

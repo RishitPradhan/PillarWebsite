@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight, Play } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import BlurText from './BlurText'
 
 export default function Hero() {
@@ -19,17 +20,14 @@ export default function Hero() {
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4"
       />
 
-      {/* Dark overlay */}
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 1 }} />
+      {/* Fully transparent overlay for maximum video visibility */}
+      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0)', zIndex: 1 }} />
 
-      {/* Top gradient for navbar readability */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '120px', background: 'linear-gradient(to top, transparent, rgba(0,0,0,0.6))', zIndex: 2 }} />
-
-      {/* Bottom gradient fade to pure black */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '400px', background: 'linear-gradient(to bottom, transparent, black)', zIndex: 2 }} />
+      {/* Minimal bottom anchor for landing page feel */}
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '150px', background: 'linear-gradient(to bottom, transparent, black)', zIndex: 2 }} />
 
       {/* Content */}
-      <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', height: '100%', paddingTop: '200px', paddingLeft: '24px', paddingRight: '24px' }}>
+      <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', height: '100%', paddingTop: '160px', paddingLeft: '24px', paddingRight: '24px' }}>
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -72,10 +70,10 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 1.1 }}
           style={{ display: 'flex', alignItems: 'center', gap: '20px', marginTop: '40px' }}
         >
-          <button className="liquid-glass-strong" style={{ borderRadius: '9999px', padding: '14px 28px', fontSize: '14px', fontWeight: 500, color: '#fff', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none' }}>
+          <Link to="/book" className="liquid-glass-strong" style={{ borderRadius: '9999px', padding: '14px 28px', fontSize: '14px', fontWeight: 500, color: '#fff', fontFamily: 'var(--font-body)', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none', textDecoration: 'none' }}>
             Get Started
             <ArrowUpRight style={{ width: '16px', height: '16px' }} />
-          </button>
+          </Link>
           <button style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: 500, color: 'rgba(255,255,255,0.8)', fontFamily: 'var(--font-body)', cursor: 'pointer', background: 'none', border: 'none' }}>
             <Play style={{ width: '16px', height: '16px' }} />
             Watch the Film

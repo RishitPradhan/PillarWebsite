@@ -1,23 +1,19 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import HowItWorks from './components/HowItWorks'
-import FeaturesChess from './components/FeaturesChess'
-import FeaturesGrid from './components/FeaturesGrid'
-import Stats from './components/Stats'
-import Testimonials from './components/Testimonials'
-import CtaFooter from './components/CtaFooter'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import HomePage from './HomePage'
+import BookCallPage from './BookCallPage'
+import PricingPage from './PricingPage'
 
 export default function App() {
   return (
-    <div className="bg-black overflow-x-hidden">
-      <Navbar />
-      <Hero />
-      <HowItWorks />
-      <FeaturesChess />
-      <FeaturesGrid />
-      <Stats />
-      <Testimonials />
-      <CtaFooter />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="book" element={<BookCallPage />} />
+          <Route path="pricing" element={<PricingPage />} />
+        </Route>
+      </Routes>
+    </Router>
   )
 }

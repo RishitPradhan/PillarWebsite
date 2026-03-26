@@ -19,18 +19,6 @@ export default function Stats() {
         />
       </div>
 
-      {/* Top fade */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '250px', background: 'linear-gradient(to bottom, black, transparent)', zIndex: 2 }} />
-
-      {/* Bottom fade */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '250px', background: 'linear-gradient(to top, black, transparent)', zIndex: 2 }} />
-
-      {/* Left edge fade */}
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '120px', background: 'linear-gradient(to right, black, transparent)', zIndex: 2 }} />
-
-      {/* Right edge fade */}
-      <div style={{ position: 'absolute', top: 0, bottom: 0, right: 0, width: '120px', background: 'linear-gradient(to left, black, transparent)', zIndex: 2 }} />
-
       {/* Content */}
       <div style={{ position: 'relative', zIndex: 10, maxWidth: '1000px', margin: '0 auto', padding: '120px 32px' }}>
         <div className="liquid-glass" style={{ borderRadius: '24px', padding: '64px 48px' }}>
