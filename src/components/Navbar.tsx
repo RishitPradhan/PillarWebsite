@@ -6,12 +6,8 @@ const navLinks = ['Home', 'Services', 'Work', 'Process', 'Pricing']
 export default function Navbar() {
   return (
     <nav className="fixed top-4 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 lg:px-16">
-      {/* Logo */}
-      <div className="flex items-center">
-        <Link to="/" className="font-heading italic text-xl text-white outline-none">
-          P
-        </Link>
-      </div>
+      {/* Logo Removed */}
+      <div className="w-12 h-12" />
 
       {/* Center Nav Pill */}
       <div className="hidden md:flex items-center gap-1 rounded-full px-2 py-2">

@@ -7,11 +7,16 @@ export default function Hero() {
   return (
     <section
       id="home"
-      style={{ height: '100vh', minHeight: '850px', maxHeight: '1100px', position: 'relative', overflow: 'hidden', background: '#000' }}
+      style={{ height: '100vh', minHeight: '850px', maxHeight: '1100px', position: 'relative', overflow: 'hidden', background: 'transparent' }}
     >
       {/* Background Video — fully contained */}
       <video
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }}
+        style={{
+          position: 'absolute', top: '-120px', left: 0, right: 0, 
+          height: 'calc(100% + 240px)', width: '100%',
+          objectFit: 'cover', objectPosition: 'center', zIndex: 0,
+          transform: 'scale(1.3)', filter: 'brightness(1.1) contrast(1.1)',
+        }}
         autoPlay
         loop
         muted
@@ -20,14 +25,19 @@ export default function Hero() {
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4"
       />
 
-      {/* Fully transparent overlay for maximum video visibility */}
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0)', zIndex: 1 }} />
+      {/* Overlay Removal — let the video bleed through */}
 
       {/* Minimal bottom anchor for landing page feel */}
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '150px', background: 'linear-gradient(to bottom, transparent, black)', zIndex: 2 }} />
 
       {/* Content */}
-      <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', height: '100%', paddingTop: '160px', paddingLeft: '24px', paddingRight: '24px' }}>
+      <div style={{
+        position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column',
+        alignItems: 'center', textAlign: 'center', height: '100%',
+        paddingLeft: '24px', paddingRight: '24px',
+      }}>
+        {/* Transparent gap for navbar */}
+        <div style={{ height: '140px' }} />
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

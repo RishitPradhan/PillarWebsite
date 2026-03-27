@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ArrowLeft, Send, CheckCircle, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -9,7 +9,7 @@ const fadeUp = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] as any },
   }),
 }
 
@@ -27,6 +27,10 @@ export default function BookCallPage() {
     mouseX.set(e.clientX - left)
     mouseY.set(e.clientY - top)
   }
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -51,8 +55,8 @@ export default function BookCallPage() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.25,
-            filter: 'blur(1px) saturate(0.5)',
+            opacity: 0.45,
+            filter: 'blur(0.5px) saturate(0.8)',
             transform: 'scale(1.08)',
           }}
         />
@@ -74,10 +78,8 @@ export default function BookCallPage() {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100vh',
-        padding: '200px 24px 100px',
-        maxWidth: '720px',
+        padding: '100px 24px 60px',
+        maxWidth: '640px',
         margin: '0 auto',
       }}>
         {/* Back Link */}
@@ -86,8 +88,8 @@ export default function BookCallPage() {
             to="/"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
-              color: 'rgba(255,255,255,0.3)', fontSize: '13px', fontFamily: 'var(--font-body)',
-              textDecoration: 'none', marginBottom: '48px', transition: 'color 0.3s',
+              color: 'rgba(255,255,255,0.3)', fontSize: '11px', fontFamily: 'var(--font-body)',
+              textDecoration: 'none', marginBottom: '12px', transition: 'color 0.3s',
             }}
             onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.7)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.3)')}
@@ -98,39 +100,39 @@ export default function BookCallPage() {
         </motion.div>
 
         {/* Heading */}
-        <motion.div initial="hidden" animate="visible" custom={1} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '56px' }}>
+        <motion.div initial="hidden" animate="visible" custom={1} variants={fadeUp} style={{ textAlign: 'center', marginBottom: '24px' }}>
           <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
             background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: '9999px', padding: '6px 16px', marginBottom: '28px',
-            fontSize: '11px', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)',
+            borderRadius: '9999px', padding: '4px 12px', marginBottom: '12px',
+            fontSize: '9px', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)',
             letterSpacing: '2px', textTransform: 'uppercase',
           }}>
             <Sparkles style={{ width: 12, height: 12 }} />
             Free Strategy Session
           </div>
           <h1 style={{
-            fontSize: 'clamp(3rem, 8vw, 6rem)',
+            fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
             fontFamily: 'var(--font-heading)',
             fontStyle: 'italic',
             color: '#fff',
-            lineHeight: 0.88,
-            letterSpacing: '-2px',
-            marginBottom: '20px',
+            lineHeight: 1.0,
+            letterSpacing: '-1px',
+            marginBottom: '12px',
           }}>
             Let's Build<br />
             <span style={{ color: 'rgba(255,255,255,0.35)' }}>Together.</span>
           </h1>
           <p style={{
-            color: 'rgba(255,255,255,0.35)',
+            color: 'rgba(255,255,255,0.3)',
             fontFamily: 'var(--font-body)',
-            fontSize: '16px',
-            maxWidth: '440px',
+            fontSize: '13px',
+            maxWidth: '400px',
             margin: '0 auto',
-            lineHeight: 1.7,
+            lineHeight: 1.6,
             fontWeight: 300,
           }}>
-            Tell us about your vision and we'll craft a strategy that transforms your brand into an experience.
+            Tell us about your vision and we'll craft a strategy that transforms your brand.
           </p>
         </motion.div>
 
@@ -147,12 +149,12 @@ export default function BookCallPage() {
           >
             {/* Outer glow ring */}
             <div style={{
-              position: 'absolute', inset: '-1px', borderRadius: '28px',
+              position: 'absolute', inset: '-1px', borderRadius: '20px',
               background: 'linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.08) 100%)',
               padding: '1px', zIndex: 0,
             }}>
               <div style={{
-                width: '100%', height: '100%', borderRadius: '27px',
+                width: '100%', height: '100%', borderRadius: '19px',
                 background: 'rgba(10,10,10,0.85)',
               }} />
             </div>
@@ -160,7 +162,7 @@ export default function BookCallPage() {
             {/* Mouse glow */}
             <motion.div
               style={{
-                position: 'absolute', inset: 0, borderRadius: '28px', zIndex: 1,
+                position: 'absolute', inset: 0, borderRadius: '20px', zIndex: 1,
                 opacity: 0, transition: 'opacity 0.4s',
                 background: useTransform(
                   [smoothX, smoothY],
@@ -177,32 +179,30 @@ export default function BookCallPage() {
               background: 'rgba(255,255,255,0.03)',
               backdropFilter: 'blur(40px)',
               WebkitBackdropFilter: 'blur(40px)',
-              borderRadius: '28px',
-              padding: 'clamp(32px, 5vw, 56px)',
+              borderRadius: '20px',
+              padding: '24px',
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 40px 100px rgba(0,0,0,0.5)',
             }}>
               <form onSubmit={handleSubmit}>
                 {/* Name Row */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', marginBottom: '32px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '16px' }}>
                   <InputField label="First Name" placeholder="James" />
                   <InputField label="Last Name" placeholder="Pillar" />
                 </div>
 
-                <div style={{ marginBottom: '32px' }}>
+                {/* Contact & Brand Row */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '16px' }}>
                   <InputField label="Email Address" placeholder="james@company.com" type="email" />
-                </div>
-
-                <div style={{ marginBottom: '32px' }}>
                   <InputField label="Company / Brand" placeholder="Acme Studio" />
                 </div>
 
                 {/* Budget & Timeline */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', marginBottom: '32px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '16px' }}>
                   <SelectField label="Budget Range" options={['$1k – $5k', '$5k – $15k', '$15k – $50k', '$50k+']} />
                   <SelectField label="Timeline" options={['ASAP', '1 – 3 months', '3 – 6 months', 'Flexible']} />
                 </div>
 
-                <div style={{ marginBottom: '40px' }}>
+                <div style={{ marginBottom: '20px' }}>
                   <TextareaField label="Your Vision" placeholder="Tell us about your project, goals, and any inspiration…" />
                 </div>
 
@@ -215,15 +215,15 @@ export default function BookCallPage() {
                     color: '#000',
                     border: 'none',
                     borderRadius: '9999px',
-                    padding: '18px 32px',
-                    fontSize: '15px',
+                    padding: '12px 24px',
+                    fontSize: '13px',
                     fontWeight: 600,
                     fontFamily: 'var(--font-body)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '10px',
+                    gap: '8px',
                     transition: 'transform 0.2s, box-shadow 0.3s',
                     boxShadow: '0 4px 20px rgba(255,255,255,0.1)',
                   }}
@@ -302,11 +302,11 @@ function InputField({ label, placeholder, type = 'text' }: { label: string; plac
           width: '100%',
           background: 'rgba(255,255,255,0.04)',
           border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '12px',
-          padding: '14px 16px',
+          borderRadius: '8px',
+          padding: '10px 14px',
           color: '#fff',
           fontFamily: 'var(--font-body)',
-          fontSize: '15px',
+          fontSize: '13px',
           outline: 'none',
           transition: 'border-color 0.3s, background 0.3s',
         }}
@@ -337,11 +337,11 @@ function SelectField({ label, options }: { label: string; options: string[] }) {
           width: '100%',
           background: 'rgba(255,255,255,0.04)',
           border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '12px',
-          padding: '14px 16px',
+          borderRadius: '8px',
+          padding: '10px 14px',
           color: 'rgba(255,255,255,0.6)',
           fontFamily: 'var(--font-body)',
-          fontSize: '15px',
+          fontSize: '13px',
           outline: 'none',
           appearance: 'none' as const,
           cursor: 'pointer',
@@ -367,17 +367,17 @@ function TextareaField({ label, placeholder }: { label: string; placeholder: str
       }}>{label}</label>
       <textarea
         required
-        rows={4}
+        rows={2}
         placeholder={placeholder}
         style={{
           width: '100%',
           background: 'rgba(255,255,255,0.04)',
           border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '12px',
-          padding: '14px 16px',
+          borderRadius: '8px',
+          padding: '10px 14px',
           color: '#fff',
           fontFamily: 'var(--font-body)',
-          fontSize: '15px',
+          fontSize: '13px',
           outline: 'none',
           resize: 'none' as const,
           transition: 'border-color 0.3s, background 0.3s',

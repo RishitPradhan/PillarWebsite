@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Check, Zap, Star, Shield, ArrowLeft, ArrowRight, Send, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -54,26 +54,30 @@ export default function PricingPage() {
   const [freq, setFreq] = useState<'monthly' | 'yearly'>('monthly')
   const [quoteOpen, setQuoteOpen] = useState(false)
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <div style={{ position: 'relative', minHeight: '100vh', width: '100%', background: '#000', color: '#fff', overflow: 'hidden' }}>
       {/* Ambient background */}
-      <div style={{ position: 'absolute', top: '-15%', left: '50%', transform: 'translateX(-50%)', width: 900, height: 900, background: 'rgba(255,255,255,0.02)', filter: 'blur(200px)', borderRadius: '50%', pointerEvents: 'none' }} />
-      <div style={{ position: 'absolute', bottom: '-10%', right: '-5%', width: 600, height: 600, background: 'rgba(255,255,255,0.015)', filter: 'blur(160px)', borderRadius: '50%', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', top: '-20%', left: '50%', transform: 'translateX(-50%)', width: 700, height: 700, background: 'rgba(255,255,255,0.015)', filter: 'blur(150px)', borderRadius: '50%', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', bottom: '-20%', right: '-10%', width: 500, height: 500, background: 'rgba(255,255,255,0.01)', filter: 'blur(120px)', borderRadius: '50%', pointerEvents: 'none' }} />
 
-      <div style={{ position: 'relative', zIndex: 10, maxWidth: 1200, margin: '0 auto', padding: '200px 24px 100px' }}>
+      <div style={{ position: 'relative', zIndex: 10, maxWidth: 1000, margin: '0 auto', padding: '100px 24px 60px' }}>
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 72 }}
+          style={{ textAlign: 'center', marginBottom: 32 }}
         >
           <Link
             to="/"
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              color: 'rgba(255,255,255,0.3)', fontSize: 13, fontFamily: 'var(--font-body)',
-              textDecoration: 'none', marginBottom: 48, transition: 'color 0.3s',
+              display: 'inline-flex', alignItems: 'center', gap: 6,
+              color: 'rgba(255,255,255,0.3)', fontSize: 11, fontFamily: 'var(--font-body)',
+              textDecoration: 'none', marginBottom: 12, transition: 'color 0.3s',
             }}
             onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.7)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.3)')}
@@ -83,33 +87,33 @@ export default function PricingPage() {
           </Link>
 
           <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
+            display: 'inline-flex', alignItems: 'center', gap: 6,
             background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 9999, padding: '6px 16px', marginBottom: 28,
-            fontSize: 11, color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)',
-            letterSpacing: '2px', textTransform: 'uppercase' as const,
+            borderRadius: 9999, padding: '4px 12px', marginBottom: 12,
+            fontSize: 9, color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)',
+            letterSpacing: '1.5px', textTransform: 'uppercase' as const,
           }}>
             <Sparkles style={{ width: 12, height: 12 }} />
             Simple, Honest Pricing
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(2.8rem, 7vw, 5.5rem)',
+            fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
             fontFamily: 'var(--font-heading)', fontStyle: 'italic',
-            color: '#fff', lineHeight: 0.88, letterSpacing: '-2px', marginBottom: 20,
+            color: '#fff', lineHeight: 1.0, letterSpacing: '-1px', marginBottom: 8,
           }}>
             Invest in<br />
             <span style={{ color: 'rgba(255,255,255,0.35)' }}>Excellence.</span>
           </h1>
           <p style={{
-            color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-body)',
-            fontSize: 16, maxWidth: 500, margin: '0 auto', lineHeight: 1.7, fontWeight: 300,
+            color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-body)',
+            fontSize: 13, maxWidth: 440, margin: '0 auto', lineHeight: 1.6, fontWeight: 300,
           }}>
-            Transparent pricing. Zero hidden fees. Choose a plan that matches your ambition, or request a custom quote.
+            Transparent pricing. Zero hidden fees. Minimal, honest selection.
           </p>
 
           {/* Toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 48, gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 16, gap: 10 }}>
             <div style={{
               position: 'relative', display: 'flex', alignItems: 'center',
               background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
@@ -149,7 +153,7 @@ export default function PricingPage() {
         </motion.div>
 
         {/* Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
           {PLANS.map((plan, i) => (
             <PricingCard key={plan.tier} plan={plan} freq={freq} index={i} />
           ))}
@@ -161,7 +165,7 @@ export default function PricingPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          style={{ marginTop: 80 }}
+          style={{ marginTop: 48 }}
         >
           {!quoteOpen ? (
             <div
@@ -179,7 +183,7 @@ export default function PricingPage() {
                 pointerEvents: 'none',
               }} />
               <div style={{
-                position: 'relative', zIndex: 10, padding: 'clamp(40px, 6vw, 72px)',
+                position: 'relative', zIndex: 10, padding: '24px',
                 textAlign: 'center', background: 'rgba(255,255,255,0.015)', backdropFilter: 'blur(20px)',
               }}>
                 <p style={{
@@ -268,10 +272,9 @@ function PricingCard({ plan, freq, index }: { plan: any; freq: string; index: nu
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.12 * index }}
       style={{
-        position: 'relative',
         display: 'flex',
         flexDirection: 'column' as const,
-        borderRadius: 28,
+        borderRadius: 20,
         overflow: 'hidden',
         transformStyle: 'preserve-3d' as const,
         perspective: 800,
@@ -280,17 +283,17 @@ function PricingCard({ plan, freq, index }: { plan: any; freq: string; index: nu
     >
       {/* Gradient border */}
       <div style={{
-        position: 'absolute', inset: 0, borderRadius: 28, padding: 1, zIndex: 0,
+        position: 'absolute', inset: 0, borderRadius: 20, padding: 1, zIndex: 0,
         background: plan.popular
           ? 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.12) 100%)'
           : 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.06) 100%)',
       }}>
-        <div style={{ width: '100%', height: '100%', borderRadius: 27, background: 'rgba(8,8,8,0.9)' }} />
+        <div style={{ width: '100%', height: '100%', borderRadius: 19, background: 'rgba(8,8,8,0.9)' }} />
       </div>
 
       {/* Mouse glow */}
       <motion.div style={{
-        position: 'absolute', inset: 0, borderRadius: 28, zIndex: 1, pointerEvents: 'none',
+        position: 'absolute', inset: 0, borderRadius: 20, zIndex: 1, pointerEvents: 'none',
         opacity: hovered ? 1 : 0, transition: 'opacity 0.5s',
         background: useTransform(
           [smoothX, smoothY],
@@ -311,16 +314,16 @@ function PricingCard({ plan, freq, index }: { plan: any; freq: string; index: nu
       <motion.div
         style={{
           position: 'relative', zIndex: 2,
-          padding: 'clamp(28px, 3.5vw, 40px)',
+          padding: '16px',
           display: 'flex', flexDirection: 'column' as const, flex: 1,
           background: 'rgba(255,255,255,0.02)',
           backdropFilter: 'blur(30px)',
-          borderRadius: 28,
+          borderRadius: 20,
           rotateX, rotateY,
         }}
       >
         {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 32 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16 }}>
           <div style={{
             padding: 12, background: 'rgba(255,255,255,0.05)', borderRadius: 16,
             border: '1px solid rgba(255,255,255,0.08)',
@@ -340,35 +343,35 @@ function PricingCard({ plan, freq, index }: { plan: any; freq: string; index: nu
         </div>
 
         {/* Info */}
-        <h3 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 1.8rem)', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: '#fff', marginBottom: 6 }}>
+        <h3 style={{ fontSize: '1rem', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: '#fff', marginBottom: 4 }}>
           {plan.tier}
         </h3>
-        <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: 13, fontFamily: 'var(--font-body)', marginBottom: 28, fontWeight: 300 }}>
+        <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: 11, fontFamily: 'var(--font-body)', marginBottom: 16, fontWeight: 300, lineHeight: 1.4 }}>
           {plan.tagline}
         </p>
 
         {/* Price */}
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 32 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 16 }}>
           <motion.span
             key={freq}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            style={{ fontSize: 'clamp(2.5rem, 4vw, 3rem)', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: '#fff', letterSpacing: '-2px' }}
+            style={{ fontSize: '1.5rem', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: '#fff', letterSpacing: '-1px' }}
           >
             ${plan.price[freq]}
           </motion.span>
-          <span style={{ color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-body)', fontSize: 13 }}>
+          <span style={{ color: 'rgba(255,255,255,0.3)', fontFamily: 'var(--font-body)', fontSize: 11 }}>
             / {freq === 'monthly' ? 'mo' : 'yr'}
           </span>
         </div>
 
         {/* Features */}
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 28, marginBottom: 32, flex: 1 }}>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 16, marginBottom: 16, flex: 1 }}>
           {plan.features.map((f: string, i: number) => (
-            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, fontSize: 14, fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.65)' }}>
+            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, fontSize: 11, fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.55)' }}>
               <div style={{
-                width: 20, height: 20, borderRadius: '50%',
+                width: 14, height: 14, borderRadius: '50%',
                 background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
               }}>
@@ -384,7 +387,7 @@ function PricingCard({ plan, freq, index }: { plan: any; freq: string; index: nu
           to="/book"
           style={{
             width: '100%', display: 'block', textAlign: 'center' as const,
-            padding: '16px 0', borderRadius: 9999, fontSize: 14, fontWeight: 600,
+            padding: '10px 0', borderRadius: 9999, fontSize: 12, fontWeight: 600,
             fontFamily: 'var(--font-body)', textDecoration: 'none',
             transition: 'transform 0.2s, box-shadow 0.3s',
             ...(plan.popular
@@ -448,10 +451,10 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
         borderRadius: 28, overflow: 'hidden',
         border: '1px solid rgba(255,255,255,0.08)',
         background: 'rgba(255,255,255,0.02)', backdropFilter: 'blur(30px)',
-        padding: 'clamp(32px, 5vw, 56px)',
+        padding: '24px',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 40 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontFamily: 'var(--font-heading)', fontStyle: 'italic', color: '#fff' }}>
           Custom Quote
         </h3>
@@ -462,7 +465,7 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
       </div>
 
       <form onSubmit={e => { e.preventDefault(); setSent(true) }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 16 }}>
           <QField label="Full Name" placeholder="James Pillar" />
           <QField label="Email" placeholder="james@company.com" type="email" />
         </div>
@@ -471,8 +474,8 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 24 }}>
           <div>
-            <label style={{ display: 'block', fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '2.5px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 10, fontWeight: 500 }}>Project Type</label>
-            <select required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: '14px 16px', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)', fontSize: 14, outline: 'none', appearance: 'none' as const, cursor: 'pointer' }}>
+            <label style={{ display: 'block', fontSize: 10, textTransform: 'uppercase' as const, letterSpacing: '2px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 8, fontWeight: 500 }}>Project Type</label>
+            <select required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: '10px 14px', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)', fontSize: 13, outline: 'none', appearance: 'none' as const, cursor: 'pointer' }}>
               <option value="" disabled selected style={{ background: '#111' }}>Select…</option>
               {['Website Redesign', 'Full-Stack Platform', 'E-Commerce Store', 'Mobile Application', 'Other'].map(o => (
                 <option key={o} style={{ background: '#111', color: '#fff' }}>{o}</option>
@@ -480,8 +483,8 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
             </select>
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '2.5px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 10, fontWeight: 500 }}>Budget</label>
-            <select required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: '14px 16px', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)', fontSize: 14, outline: 'none', appearance: 'none' as const, cursor: 'pointer' }}>
+            <label style={{ display: 'block', fontSize: 10, textTransform: 'uppercase' as const, letterSpacing: '2px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 8, fontWeight: 500 }}>Budget</label>
+            <select required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: '10px 14px', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-body)', fontSize: 13, outline: 'none', appearance: 'none' as const, cursor: 'pointer' }}>
               <option value="" disabled selected style={{ background: '#111' }}>Select…</option>
               {['$5k – $15k', '$15k – $50k', '$50k – $100k', '$100k+'].map(o => (
                 <option key={o} style={{ background: '#111', color: '#fff' }}>{o}</option>
@@ -489,15 +492,15 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
             </select>
           </div>
         </div>
-        <div style={{ marginBottom: 32 }}>
-          <label style={{ display: 'block', fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '2.5px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 10, fontWeight: 500 }}>Project Details</label>
-          <textarea required rows={4} placeholder="Describe your project, audience, and requirements…" style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: '14px 16px', color: '#fff', fontFamily: 'var(--font-body)', fontSize: 14, outline: 'none', resize: 'none' as const }} />
+        <div style={{ marginBottom: 24 }}>
+          <label style={{ display: 'block', fontSize: 10, textTransform: 'uppercase' as const, letterSpacing: '2px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 8, fontWeight: 500 }}>Project Details</label>
+          <textarea required rows={2} placeholder="Describe your project, audience, and requirements…" style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: '10px 14px', color: '#fff', fontFamily: 'var(--font-body)', fontSize: 13, outline: 'none', resize: 'none' as const }} />
         </div>
         <button type="submit" style={{
-          display: 'inline-flex', alignItems: 'center', gap: 10,
+          display: 'inline-flex', alignItems: 'center', gap: 8,
           background: 'linear-gradient(135deg, #fff, #e0e0e0)', color: '#000',
-          border: 'none', borderRadius: 9999, padding: '16px 36px',
-          fontSize: 14, fontWeight: 600, fontFamily: 'var(--font-body)', cursor: 'pointer',
+          border: 'none', borderRadius: 9999, padding: '10px 24px',
+          fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-body)', cursor: 'pointer',
           boxShadow: '0 4px 20px rgba(255,255,255,0.1)',
         }}>
           Submit Request <Send style={{ width: 14, height: 14 }} />
@@ -513,8 +516,8 @@ function QField({ label, placeholder, type = 'text' }: { label: string; placehol
       <label style={{ display: 'block', fontSize: 11, textTransform: 'uppercase' as const, letterSpacing: '2.5px', color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-body)', marginBottom: 10, fontWeight: 500 }}>{label}</label>
       <input type={type} required placeholder={placeholder} style={{
         width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-        borderRadius: 12, padding: '14px 16px', color: '#fff', fontFamily: 'var(--font-body)',
-        fontSize: 14, outline: 'none',
+        borderRadius: 8, padding: '10px 14px', color: '#fff', fontFamily: 'var(--font-body)',
+        fontSize: 13, outline: 'none',
       }} />
     </div>
   )

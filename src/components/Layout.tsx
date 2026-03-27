@@ -7,9 +7,9 @@ export default function Layout() {
   const isHome = location.pathname === '/'
 
   return (
-    <div className="bg-black overflow-x-hidden min-h-screen flex flex-col">
+    <div className={`min-h-screen relative ${isHome ? 'bg-transparent' : 'bg-black'}`}>
       <Navbar />
-      <main className="flex-grow">
+      <main>
         <Outlet />
       </main>
       {isHome && <CtaFooter />}
